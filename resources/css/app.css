@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/* Dark mode lewat class "dark" di <html> (bisa di-toggle, bukan hanya ikut sistem) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@keyframes msg-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+.msg-in {
+    animation: msg-in 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .msg-in {
+        animation: none;
+    }
+}
+
+/* Gaya untuk jawaban AI (hasil renderMarkdown) */
+.md > * + * {
+    @apply mt-2.5;
+}
+.md ul {
+    @apply list-disc pl-5;
+}
+.md ol {
+    @apply list-decimal pl-5;
+}
+.md li + li {
+    @apply mt-1;
+}
+.md h4 {
+    @apply font-semibold;
+}
+.md strong {
+    @apply font-semibold;
+}
+.md code {
+    @apply rounded bg-slate-200 px-1 py-0.5 font-mono text-[0.85em] dark:bg-slate-700;
+}
+.md pre {
+    @apply overflow-x-auto rounded-xl bg-slate-900 p-3 text-slate-100;
+}
+.md pre code {
+    @apply bg-transparent p-0 text-[0.85em] text-inherit dark:bg-transparent;
+}
+
+.md .katex {
+    font-size: 1.05em;
+}
+.md .katex-display {
+    @apply my-2 overflow-x-auto overflow-y-hidden py-1;
+}
+
+/* Scrollbar tipis */
+.thin-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(148 163 184 / 0.5) transparent;
+}
